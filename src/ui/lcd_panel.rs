@@ -717,6 +717,7 @@ impl LcdPanel {
             ecran_rect,
             arrondi,
             Stroke::new(1.5, Color32::from_rgb(60, 60, 66)),
+            egui::StrokeKind::Inside,
         );
 
         // Clic sur l'ecran : gauche vaut A, droit vaut B, molette vaut l'appui
@@ -1072,7 +1073,12 @@ impl LcdPanel {
                 Color32::from_rgba_unmultiplied(0, 0, 0, alpha),
             );
         }
-        peintre.rect_stroke(roue, arrondi, Stroke::new(1.5, ombre_col));
+        peintre.rect_stroke(
+            roue,
+            arrondi,
+            Stroke::new(1.5, ombre_col),
+            egui::StrokeKind::Inside,
+        );
 
         commandes
     }
