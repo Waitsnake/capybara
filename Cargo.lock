@@ -706,7 +706,7 @@ dependencies = [
 
 [[package]]
 name = "capybara"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "byteorder",
  "chrono",
