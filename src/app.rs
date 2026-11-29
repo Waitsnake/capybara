@@ -184,6 +184,7 @@ pub struct TamagotchiApp {
     /// Dernier mode applique a la fenetre, pour ne poser les commandes de
     /// viewport qu'au changement.
     mode_applique: Option<Mode>,
+    last_window_position: Option<egui::Pos2>,
     pub machine: Machine,
     pub uart_bridge: UartBridge,
     pub audio: AudioEngine,
@@ -490,6 +491,7 @@ impl TamagotchiApp {
             notes: Vec::new(),
             vitesse: 1.0,
             cycles_dus: 0.0,
+            last_window_position: None,
             tray: None,
         };
         // La console reprend ou elle en etait, comme un vrai boitier qu'on
@@ -3365,6 +3367,9 @@ impl eframe::App for TamagotchiApp {
         // Les reglages de son ont pu changer sans qu'on ouvre d'emplacement :
         // c'est ici qu'ils sont surs d'etre retenus.
         self.retenir_la_partie();
+        if let Some(position) = self.last_window_position {
+           crate::window_position::save(position);
+        }
     }
 
     /// Fond de la fenetre. Transparent en mode jeu : c'est ce qui decoupe la
@@ -3382,6 +3387,12 @@ impl eframe::App for TamagotchiApp {
 
     fn update(&mut self, ctx: &Context, _frame: &mut eframe::Frame) {
         let now = std::time::Instant::now();
+
+        // Track the current window position.
+        if let Some(rect) = ctx.input(|input| input.viewport().outer_rect) {
+            self.last_window_position = Some(rect.min);
+        }
+
         #[cfg(target_os = "windows")]
         self.decouper_la_fenetre(ctx, _frame);
         // Resultat de la recherche de cle, s'il est arrive.
